@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8F6FF"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="22dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SkillSwap"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#6C4AB6"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Add Your Skill"
+            android:textSize="27sp"
+            android:textStyle="bold"
+            android:textColor="#29213D"
+            android:layout_marginTop="22dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Share your knowledge with other students."
+            android:textSize="14sp"
+            android:textColor="#77718A"
+            android:layout_marginTop="7dp"
+            android:layout_marginBottom="25dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Skill Name"
+            android:textStyle="bold"
+            android:textColor="#29213D"/>
+
+        <EditText
+            android:id="@+id/etSkillName"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="e.g. Photography"
+            android:padding="12dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="18dp"
+            android:singleLine="true"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Category"
+            android:textStyle="bold"
+            android:textColor="#29213D"/>
+
+        <Spinner
+            android:id="@+id/spSkillCategory"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="18dp"
+            android:backgroundTint="#6C4AB6"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Description"
+            android:textStyle="bold"
+            android:textColor="#29213D"/>
+
+        <EditText
+            android:id="@+id/etSkillDescription"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:hint="Describe what you can teach..."
+            android:gravity="top"
+            android:padding="12dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="25dp"/>
+
+        <Button
+            android:id="@+id/btnSaveSkill"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:text="Save Skill"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#6C4AB6"/>
+
+        <Button
+            android:id="@+id/btnCancelSkill"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="Cancel"
+            android:textAllCaps="false"
+            android:textColor="#6C4AB6"
+            android:backgroundTint="#E9E1F8"
+            android:layout_marginTop="10dp"/>
+
+    </LinearLayout>
+</ScrollView>

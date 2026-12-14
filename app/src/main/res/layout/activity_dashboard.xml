@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8F6FF"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- App Name -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SkillSwap"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#6C4AB6"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Welcome Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:background="#6C4AB6">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="STUDENT DASHBOARD"
+                android:textColor="#E9E1F8"
+                android:textSize="12sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/tvWelcome"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Welcome, Student!"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:layout_marginTop="12dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Share your knowledge, learn new skills and grow together with other students."
+                android:textSize="14sp"
+                android:textColor="#F1EBFF"
+                android:layout_marginTop="10dp"
+                android:lineSpacingExtra="4dp"/>
+
+        </LinearLayout>
+
+        <!-- Section Heading -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="What would you like to do?"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#29213D"
+            android:layout_marginTop="30dp"
+            android:layout_marginBottom="15dp"/>
+
+        <!-- Explore Skills -->
+        <Button
+            android:id="@+id/btnExploreSkills"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:text="🔍  Explore Skills"
+            android:textSize="16sp"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#6C4AB6"/>
+
+        <!-- My Skills -->
+        <Button
+            android:id="@+id/btnMySkills"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:text="📚  My Skills"
+            android:textSize="16sp"
+            android:textAllCaps="false"
+            android:textColor="#6C4AB6"
+            android:backgroundTint="#E9E1F8"
+            android:layout_marginTop="12dp"/>
+
+        <!-- Exchange Requests -->
+        <Button
+            android:id="@+id/btnRequests"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:text="🔄  Exchange Requests"
+            android:textSize="16sp"
+            android:textAllCaps="false"
+            android:textColor="#6C4AB6"
+            android:backgroundTint="#E9E1F8"
+            android:layout_marginTop="12dp"/>
+
+        <!-- Profile -->
+        <Button
+            android:id="@+id/btnProfile"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:text="👤  My Profile"
+            android:textSize="16sp"
+            android:textAllCaps="false"
+            android:textColor="#6C4AB6"
+            android:backgroundTint="#E9E1F8"
+            android:layout_marginTop="12dp"/>
+
+        <!-- Logout -->
+        <Button
+            android:id="@+id/btnLogout"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="Logout"
+            android:textSize="15sp"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#D9534F"
+            android:layout_marginTop="30dp"
+            android:layout_marginBottom="15dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SkillSwap • Share Skills. Grow Together."
+            android:textSize="12sp"
+            android:textColor="#9992AA"
+            android:gravity="center"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="15dp"/>
+
+    </LinearLayout>
+</ScrollView>
