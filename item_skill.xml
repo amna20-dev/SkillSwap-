@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="18dp"
+    android:layout_marginBottom="12dp"
+    android:background="@drawable/skill_card_bg">
+
+    <TextView
+        android:id="@+id/tvSkillName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Graphic Designing"
+        android:textSize="19sp"
+        android:textStyle="bold"
+        android:textColor="#29213D"/>
+
+    <TextView
+        android:id="@+id/tvSkillCategory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Category: Design"
+        android:textSize="13sp"
+        android:textColor="#6C4AB6"
+        android:layout_marginTop="5dp"/>
+
+    <TextView
+        android:id="@+id/tvSkillDescription"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="I can teach graphic designing."
+        android:textSize="14sp"
+        android:textColor="#77718A"
+        android:layout_marginTop="8dp"/>
+
+    <TextView
+        android:id="@+id/tvSkillOwner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Offered by: Student"
+        android:textSize="13sp"
+        android:textColor="#29213D"
+        android:layout_marginTop="10dp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tap to send exchange request"
+        android:textSize="12sp"
+        android:textColor="#6C4AB6"
+        android:textStyle="bold"
+        android:layout_marginTop="10dp"/>
+
+</LinearLayout>
