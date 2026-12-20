@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F8F6FF"
@@ -55,11 +56,11 @@
             android:gravity="center"
             android:padding="20dp"/>
 
-        <LinearLayout
-            android:id="@+id/incomingRequestsContainer"
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerIncomingRequests"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"/>
+            android:nestedScrollingEnabled="false"/>
 
         <View
             android:layout_width="match_parent"
@@ -86,11 +87,11 @@
             android:gravity="center"
             android:padding="20dp"/>
 
-        <LinearLayout
-            android:id="@+id/sentRequestsContainer"
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerSentRequests"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"/>
+            android:nestedScrollingEnabled="false"/>
 
         <Button
             android:id="@+id/btnRequestsBack"

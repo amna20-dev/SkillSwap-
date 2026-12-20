@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="18dp"
+    android:layout_marginBottom="12dp"
+    android:background="@drawable/skill_card_bg">
+
+    <TextView
+        android:id="@+id/tvRequestSkill"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Graphic Designing"
+        android:textSize="19sp"
+        android:textStyle="bold"
+        android:textColor="#29213D"/>
+
+    <TextView
+        android:id="@+id/tvRequestPerson"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="From: Student"
+        android:textSize="14sp"
+        android:textColor="#6C4AB6"
+        android:layout_marginTop="8dp"/>
+
+    <TextView
+        android:id="@+id/tvRequestOffered"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Offered: Python"
+        android:textSize="14sp"
+        android:textColor="#77718A"
+        android:layout_marginTop="8dp"/>
+
+    <TextView
+        android:id="@+id/tvRequestMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Message: Hello!"
+        android:textSize="14sp"
+        android:textColor="#77718A"
+        android:layout_marginTop="8dp"/>
+
+    <TextView
+        android:id="@+id/tvRequestStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Status: Pending"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:textColor="#6C4AB6"
+        android:layout_marginTop="10dp"/>
+
+    <LinearLayout
+        android:id="@+id/requestActionButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="12dp">
+
+        <Button
+            android:id="@+id/btnAcceptRequest"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="Accept"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#4CAF50"/>
+
+        <Button
+            android:id="@+id/btnRejectRequest"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="Reject"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#D9534F"/>
+    </LinearLayout>
+
+</LinearLayout>
