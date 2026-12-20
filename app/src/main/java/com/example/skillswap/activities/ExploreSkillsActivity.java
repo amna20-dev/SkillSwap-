@@ -1,36 +1,42 @@
-
 package com.example.skillswap.activities;
 
 import android.content.Intent;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.skillswap.R;
+import com.example.skillswap.adapters.SkillAdapter;
+import com.example.skillswap.models.Skill;
+import com.google.firebase.Timestamp;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.ListenerRegistration;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class ExploreSkillsActivity extends AppCompatActivity {
 
     EditText etSearchSkill;
     Button btnBackDashboard, btnAddSkill;
-    LinearLayout skillsContainer;
+    RecyclerView recyclerSkills;
 
     FirebaseFirestore db;
     FirebaseAuth mAuth;
     ListenerRegistration skillsListener;
+
+    SkillAdapter skillAdapter;
+    List<Skill> skillList = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,17 +49,31 @@ public class ExploreSkillsActivity extends AppCompatActivity {
         etSearchSkill = findViewById(R.id.etSearchSkill);
         btnBackDashboard = findViewById(R.id.btnBackDashboard);
         btnAddSkill = findViewById(R.id.btnAddSkill);
-        skillsContainer = findViewById(R.id.skillsContainer);
+        recyclerSkills = findViewById(R.id.recyclerSkills);
 
-        // Hide static sample skills from XML
-        skillsContainer.removeAllViews();
+        recyclerSkills.setLayoutManager(new LinearLayoutManager(this));
 
-        btnAddSkill.setOnClickListener(v -> {
+        skillAdapter = new SkillAdapter(skillList, skill -> {
             Intent intent = new Intent(
                     ExploreSkillsActivity.this,
-                    AddSkillActivity.class
+                    SendExchangeRequestActivity.class
             );
+
+            intent.putExtra("receiverId", skill.getUserId());
+            intent.putExtra("receiverName",
+                    skill.getUserName() != null ? skill.getUserName() : "Student");
+            intent.putExtra("requestedSkill", skill.getSkillName());
+
             startActivity(intent);
+        });
+
+        recyclerSkills.setAdapter(skillAdapter);
+
+        btnAddSkill.setOnClickListener(v -> {
+            startActivity(new Intent(
+                    ExploreSkillsActivity.this,
+                    AddSkillActivity.class
+            ));
         });
 
         btnBackDashboard.setOnClickListener(v -> finish());
@@ -67,7 +87,7 @@ public class ExploreSkillsActivity extends AppCompatActivity {
             @Override
             public void onTextChanged(
                     CharSequence s, int start, int before, int count) {
-                filterSkills(s.toString());
+                skillAdapter.filterList(s.toString());
             }
 
             @Override
@@ -118,9 +138,7 @@ public class ExploreSkillsActivity extends AppCompatActivity {
 
                     if (value == null) return;
 
-                    skillsContainer.removeAllViews();
-
-                    boolean hasOtherSkills = false;
+                    skillList.clear();
 
                     for (DocumentSnapshot document : value.getDocuments()) {
 
@@ -128,115 +146,42 @@ public class ExploreSkillsActivity extends AppCompatActivity {
                         String category = document.getString("category");
                         String description = document.getString("description");
                         String userName = document.getString("userName");
+                        String userEmail = document.getString("userEmail");
                         String ownerId = document.getString("userId");
 
-                        // Skip incomplete skill records
-                        if (skillName == null ||
-                                ownerId == null ||
-                                ownerId.isEmpty()) {
+                        // Skip incomplete records
+                        if (skillName == null || ownerId == null
+                                || ownerId.isEmpty()) {
                             continue;
                         }
 
-                        // Hide current student's own skills
+                        // Do not show current user's own skills
                         if (ownerId.equals(currentUserId)) {
                             continue;
                         }
 
-                        hasOtherSkills = true;
+                        Timestamp createdAt =
+                                document.getTimestamp("createdAt");
 
-                        TextView skillCard = new TextView(this);
-
-                        skillCard.setText(
-                                skillName +
-                                        "\nCategory: " +
-                                        (category != null ? category : "Other") +
-                                        "\nOffered by: " +
-                                        (userName != null ? userName : "Student") +
-                                        "\n" +
-                                        (description != null ? description : "") +
-                                        "\n\nTap to send exchange request"
+                        Skill skill = new Skill(
+                                skillName,
+                                category != null ? category : "Other",
+                                description != null ? description : "",
+                                ownerId,
+                                userName != null ? userName : "Student",
+                                userEmail != null ? userEmail : "",
+                                createdAt
                         );
 
-                        skillCard.setTextSize(15);
-                        skillCard.setTextColor(
-                                Color.parseColor("#29213D")
-                        );
-                        skillCard.setPadding(45, 35, 35, 35);
-                        skillCard.setBackgroundColor(
-                                Color.parseColor("#E9E1F8")
-                        );
-
-                        skillCard.setTag("firebase_skill");
-
-                        // Open request form
-                        skillCard.setOnClickListener(v -> {
-
-                            Intent intent = new Intent(
-                                    ExploreSkillsActivity.this,
-                                    SendExchangeRequestActivity.class
-                            );
-
-                            intent.putExtra("receiverId", ownerId);
-                            intent.putExtra("receiverName",
-                                    userName != null ? userName : "Student");
-                            intent.putExtra("requestedSkill", skillName);
-
-                            startActivity(intent);
-                        });
-
-                        LinearLayout.LayoutParams params =
-                                new LinearLayout.LayoutParams(
-                                        LinearLayout.LayoutParams.MATCH_PARENT,
-                                        LinearLayout.LayoutParams.WRAP_CONTENT
-                                );
-
-                        params.setMargins(0, 0, 0, 25);
-
-                        skillsContainer.addView(skillCard, params);
+                        skillList.add(skill);
                     }
 
-                    if (!hasOtherSkills) {
+                    skillAdapter.updateSkills(skillList);
 
-                        TextView emptyMessage = new TextView(this);
-
-                        emptyMessage.setText(
-                                "No skills are available from other students yet."
-                        );
-
-                        emptyMessage.setTextSize(15);
-                        emptyMessage.setTextColor(
-                                Color.parseColor("#77718A")
-                        );
-                        emptyMessage.setPadding(20, 30, 20, 30);
-
-                        skillsContainer.addView(emptyMessage);
-                    }
-
-                    filterSkills(etSearchSkill.getText().toString());
+                    // Apply current search after loading updated data
+                    skillAdapter.filterList(
+                            etSearchSkill.getText().toString()
+                    );
                 });
-    }
-
-    private void filterSkills(String query) {
-
-        String search = query.toLowerCase().trim();
-
-        for (int i = 0; i < skillsContainer.getChildCount(); i++) {
-
-            View child = skillsContainer.getChildAt(i);
-
-            if (child instanceof TextView) {
-
-                TextView skill = (TextView) child;
-
-                String skillText = skill.getText()
-                        .toString().toLowerCase();
-
-                skill.setVisibility(
-                        skillText.contains(search)
-                                ? View.VISIBLE
-                                : View.GONE
-                );
-            }
-        }
     }
 }

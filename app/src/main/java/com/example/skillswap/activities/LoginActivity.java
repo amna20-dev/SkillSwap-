@@ -2,6 +2,7 @@
 package com.example.skillswap.activities;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -9,6 +10,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.example.skillswap.R;
 import com.google.firebase.auth.FirebaseAuth;
@@ -24,6 +27,22 @@ public class LoginActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Fix status bar overlap
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), true);
+
+        getWindow().setStatusBarColor(
+                Color.parseColor("#F8F6FF")
+        );
+
+        WindowInsetsControllerCompat controller =
+                new WindowInsetsControllerCompat(
+                        getWindow(),
+                        getWindow().getDecorView()
+                );
+
+        controller.setAppearanceLightStatusBars(true);
+
         setContentView(R.layout.activity_login);
 
         mAuth = FirebaseAuth.getInstance();
@@ -45,7 +64,8 @@ public class LoginActivity extends AppCompatActivity {
                 return;
             }
 
-            if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            if (!android.util.Patterns.EMAIL_ADDRESS
+                    .matcher(email).matches()) {
                 etEmail.setError("Enter a valid email address");
                 return;
             }
@@ -56,7 +76,9 @@ public class LoginActivity extends AppCompatActivity {
             }
 
             if (password.length() < 6) {
-                etPassword.setError("Password must be at least 6 characters");
+                etPassword.setError(
+                        "Password must be at least 6 characters"
+                );
                 return;
             }
 
@@ -83,24 +105,32 @@ public class LoginActivity extends AppCompatActivity {
                                     ? task.getException().getMessage()
                                     : "Login failed";
 
-                            Toast.makeText(this,
+                            Toast.makeText(
+                                    this,
                                     error,
-                                    Toast.LENGTH_LONG).show();
+                                    Toast.LENGTH_LONG
+                            ).show();
                         }
                     });
         });
 
         tvForgotPassword.setOnClickListener(v -> {
+
             Intent intent = new Intent(
                     LoginActivity.this,
                     ForgotPasswordActivity.class
             );
+
             startActivity(intent);
         });
 
         tvCreateAccount.setOnClickListener(v -> {
-            Intent intent = new Intent(LoginActivity.this,
-                    SignupActivity.class);
+
+            Intent intent = new Intent(
+                    LoginActivity.this,
+                    SignupActivity.class
+            );
+
             startActivity(intent);
         });
     }

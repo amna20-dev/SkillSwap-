@@ -2,12 +2,14 @@
 package com.example.skillswap.activities;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.example.skillswap.R;
 import com.google.firebase.auth.FirebaseAuth;
@@ -24,6 +26,22 @@ public class DashboardActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Status bar overlap fix
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), true);
+
+        getWindow().setStatusBarColor(
+                Color.parseColor("#F8F6FF")
+        );
+
+        WindowInsetsControllerCompat controller =
+                new WindowInsetsControllerCompat(
+                        getWindow(),
+                        getWindow().getDecorView()
+                );
+
+        controller.setAppearanceLightStatusBars(true);
+
         setContentView(R.layout.activity_dashboard);
 
         mAuth = FirebaseAuth.getInstance();
@@ -60,34 +78,31 @@ public class DashboardActivity extends AppCompatActivity {
         });
 
         btnExploreSkills.setOnClickListener(v -> {
-            Intent intent = new Intent(
+            startActivity(new Intent(
                     DashboardActivity.this,
                     ExploreSkillsActivity.class
-            );
-
-            startActivity(intent);
+            ));
         });
+
         btnMySkills.setOnClickListener(v -> {
-            Intent intent = new Intent(
+            startActivity(new Intent(
                     DashboardActivity.this,
                     MySkillsActivity.class
-            );
-            startActivity(intent);
+            ));
         });
+
         btnRequests.setOnClickListener(v -> {
-            Intent intent = new Intent(
+            startActivity(new Intent(
                     DashboardActivity.this,
                     ExchangeRequestsActivity.class
-            );
-            startActivity(intent);
+            ));
         });
 
         btnProfile.setOnClickListener(v -> {
-            Intent intent = new Intent(
+            startActivity(new Intent(
                     DashboardActivity.this,
                     ProfileActivity.class
-            );
-            startActivity(intent);
+            ));
         });
     }
 }
