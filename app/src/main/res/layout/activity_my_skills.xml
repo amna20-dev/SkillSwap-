@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://android.com"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8F6FF"
-    android:fillViewport="true">
+    android:background="#F8FAFC"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -15,64 +17,77 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="SkillSwap"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:textColor="#6C4AB6"/>
+            android:textColor="#4F46E5"
+            android:textSize="17sp"
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
             android:text="My Skills"
-            android:textSize="27sp"
-            android:textStyle="bold"
-            android:textColor="#29213D"
-            android:layout_marginTop="22dp"/>
+            android:textColor="#0F172A"
+            android:textSize="26sp"
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="22dp"
             android:text="Manage the skills you have shared with other students."
-            android:textSize="14sp"
-            android:textColor="#77718A"
-            android:layout_marginTop="7dp"
-            android:layout_marginBottom="20dp"/>
+            android:textColor="#64748B"
+            android:textSize="14sp" />
 
+        <!-- Empty State Card -->
         <TextView
             android:id="@+id/tvMySkillsEmpty"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="You haven't added any skills yet."
-            android:textSize="15sp"
-            android:textColor="#77718A"
+            android:background="@drawable/bg_search_bar"
             android:gravity="center"
-            android:padding="20dp"
-            android:visibility="gone"/>
+            android:padding="24dp"
+            android:text="You haven't added any skills yet."
+            android:textColor="#64748B"
+            android:textSize="15sp"
+            android:visibility="gone" />
 
+        <!-- Skills Container -->
         <LinearLayout
             android:id="@+id/mySkillsContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"/>
+            android:orientation="vertical" />
 
-        <Button
+        <!-- Primary Add New Skill Button -->
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAddAnotherSkill"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="56dp"
+            android:layout_marginTop="20dp"
             android:text="+ Add New Skill"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
-            android:backgroundTint="#6C4AB6"
-            android:layout_marginTop="20dp"/>
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="#4F46E5"
+            app:cornerRadius="14dp" />
 
-        <Button
+        <!-- Secondary Outlined Back Button -->
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnMySkillsBack"
+            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="54dp"
+            android:layout_marginTop="10dp"
             android:text="Back to Dashboard"
             android:textAllCaps="false"
-            android:textColor="#6C4AB6"
-            android:backgroundTint="#E9E1F8"
-            android:layout_marginTop="10dp"/>
+            android:textColor="#4F46E5"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:cornerRadius="14dp"
+            app:strokeColor="#4F46E5"
+            app:strokeWidth="1.5dp" />
 
     </LinearLayout>
 </ScrollView>

@@ -1,6 +1,7 @@
-
 package com.example.skillswap.adapters;
 
+import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,6 +13,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.skillswap.R;
+import com.example.skillswap.activities.ChatActivity;
 import com.example.skillswap.models.ExchangeRequest;
 
 import java.util.ArrayList;
@@ -80,7 +82,6 @@ public class RequestAdapter extends RecyclerView.Adapter<RequestAdapter.RequestV
         holder.tvRequestStatus.setText("Status: " + status);
 
         if (incoming && "Pending".equalsIgnoreCase(status)) {
-
             holder.requestActionButtons.setVisibility(View.VISIBLE);
 
             holder.btnAcceptRequest.setOnClickListener(v -> {
@@ -94,10 +95,25 @@ public class RequestAdapter extends RecyclerView.Adapter<RequestAdapter.RequestV
                     listener.onReject(request);
                 }
             });
-
         } else {
-
             holder.requestActionButtons.setVisibility(View.GONE);
+        }
+
+        // Show Chat Button if Request is Accepted
+        if (holder.btnChatRequest != null) {
+            if ("Accepted".equalsIgnoreCase(status)) {
+                holder.btnChatRequest.setVisibility(View.VISIBLE);
+                holder.btnChatRequest.setOnClickListener(v -> {
+                    Context context = v.getContext();
+                    Intent intent = new Intent(context, ChatActivity.class);
+                    intent.putExtra("requestId", request.getRequestId());
+                    intent.putExtra("otherUserName", safe(personName));
+                    intent.putExtra("skillName", safe(request.getSkillName()));
+                    context.startActivity(intent);
+                });
+            } else {
+                holder.btnChatRequest.setVisibility(View.GONE);
+            }
         }
     }
 
@@ -130,6 +146,7 @@ public class RequestAdapter extends RecyclerView.Adapter<RequestAdapter.RequestV
 
         Button btnAcceptRequest;
         Button btnRejectRequest;
+        Button btnChatRequest;
 
         public RequestViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -148,6 +165,9 @@ public class RequestAdapter extends RecyclerView.Adapter<RequestAdapter.RequestV
 
             btnRejectRequest =
                     itemView.findViewById(R.id.btnRejectRequest);
+
+            btnChatRequest =
+                    itemView.findViewById(R.id.btnChatRequest);
         }
     }
 }

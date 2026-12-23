@@ -1,129 +1,155 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://android.com"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8F6FF"
-    android:fillViewport="true">
+    android:background="#F8FAFC"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
         android:gravity="center_horizontal"
+        android:orientation="vertical"
         android:padding="24dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_gravity="start"
             android:text="SkillSwap"
-            android:textColor="#6C4AB6"
-            android:textSize="18sp"
-            android:textStyle="bold"/>
+            android:textColor="#4F46E5"
+            android:textSize="17sp"
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
             android:text="My Profile"
-            android:textColor="#29213D"
-            android:textSize="28sp"
-            android:textStyle="bold"
-            android:layout_marginTop="30dp"/>
+            android:textColor="#0F172A"
+            android:textSize="26sp"
+            android:textStyle="bold" />
 
+        <!-- Rounded Avatar Circle -->
         <TextView
-            android:layout_width="100dp"
-            android:layout_height="100dp"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_badge_pill"
             android:gravity="center"
             android:text="👤"
-            android:textSize="55sp"
-            android:background="#E9E1F8"
-            android:layout_marginTop="25dp"/>
+            android:textSize="48sp" />
 
         <TextView
             android:id="@+id/tvProfileName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Student Name"
-            android:textColor="#29213D"
-            android:textSize="22sp"
-            android:textStyle="bold"
+            android:layout_marginTop="14dp"
             android:gravity="center"
-            android:layout_marginTop="18dp"/>
+            android:text="Student Name"
+            android:textColor="#0F172A"
+            android:textSize="22sp"
+            android:textStyle="bold" />
 
+        <!-- Section Header -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:layout_marginBottom="14dp"
             android:text="Personal Information"
-            android:textColor="#6C4AB6"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:layout_marginTop="35dp"
-            android:layout_marginBottom="12dp"/>
+            android:textColor="#4F46E5"
+            android:textSize="17sp"
+            android:textStyle="bold" />
 
+        <!-- Full Name Display -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Full Name"
-            android:textColor="#77718A"
-            android:textSize="14sp"/>
+            android:textColor="#64748B"
+            android:textSize="13sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tvFullName"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="52dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_search_bar"
             android:gravity="center_vertical"
-            android:padding="12dp"
+            android:paddingHorizontal="14dp"
             android:text="Student Name"
-            android:textColor="#29213D"
-            android:background="#FFFFFF"/>
+            android:textColor="#0F172A"
+            android:textSize="15sp" />
 
+        <!-- Edit Name Input -->
         <EditText
             android:id="@+id/etEditName"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_search_bar"
             android:hint="Enter new name"
             android:inputType="textPersonName"
-            android:padding="12dp"
-            android:background="#FFFFFF"
-            android:textColor="#29213D"
-            android:layout_marginTop="12dp"/>
+            android:paddingHorizontal="14dp"
+            android:textColor="#0F172A"
+            android:textColorHint="#64748B"
+            android:textSize="15sp" />
 
-        <Button
+        <!-- Primary Update Button -->
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnUpdateProfile"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="54dp"
+            android:layout_marginTop="14dp"
             android:text="Update Name"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
-            android:backgroundTint="#6C4AB6"
-            android:layout_marginTop="12dp"/>
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:backgroundTint="#4F46E5"
+            app:cornerRadius="14dp" />
 
+        <!-- Email Address Display -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
             android:text="Email Address"
-            android:textColor="#77718A"
-            android:textSize="14sp"
-            android:layout_marginTop="18dp"/>
+            android:textColor="#64748B"
+            android:textSize="13sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tvProfileEmail"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="52dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_search_bar"
             android:gravity="center_vertical"
-            android:padding="12dp"
+            android:paddingHorizontal="14dp"
             android:text="student@email.com"
-            android:textColor="#29213D"
-            android:background="#FFFFFF"/>
+            android:textColor="#0F172A"
+            android:textSize="15sp" />
 
-        <Button
+        <!-- Outlined Back Button -->
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnProfileBack"
+            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="54dp"
+            android:layout_marginTop="30dp"
             android:text="Back to Dashboard"
             android:textAllCaps="false"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#6C4AB6"
-            android:layout_marginTop="35dp"/>
+            android:textColor="#4F46E5"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:cornerRadius="14dp"
+            app:strokeColor="#4F46E5"
+            app:strokeWidth="1.5dp" />
 
     </LinearLayout>
 </ScrollView>
